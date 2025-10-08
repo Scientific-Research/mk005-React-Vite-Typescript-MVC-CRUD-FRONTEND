@@ -81,6 +81,24 @@ body {
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        .managePanel {
+          display: flex;
+          justify-content: flex-end;
+
+          button {
+            background-color: #555;
+            border: 0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            border-radius: 0.3rem;
+            padding: 0.25rem;
+
+            &:hover {
+              background-color: rgb(152, 64, 46);
+            }
+          }
+        }
+
         .skills {
           .skill {
             font-family: 'Courier New', Courier, monospace;
