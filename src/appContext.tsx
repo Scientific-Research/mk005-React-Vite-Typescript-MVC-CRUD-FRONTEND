@@ -32,7 +32,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
   const loadTodos = async () => {
     (async () => {
       const _todos = (await axios.get(`${backendUrl}/todos`)).data;
-      _todos.sort((a: Todo, b: Todo) => a.todoText > b.todoText);
+      _todos.sort((a: Todo, b: Todo) => a.todo > b.todo);
       setTodos(_todos);
     })();
   };
