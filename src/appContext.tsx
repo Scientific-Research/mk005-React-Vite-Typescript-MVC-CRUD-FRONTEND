@@ -67,7 +67,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
   const handleDeleteJob = async (job: Job) => {
     // console.log('deleting the Job with id' + job.id);
     try {
-      const res = await axios.delete(`${backendUrl}/job/${job.id}`);
+      const res = await axios.delete(`${backendUrl}/jobs/${job.id}`);
       if ((res.status = 200)) {
         const _jobs = jobs.filter((j) => j.id !== job.id);
         setJobs([..._jobs]);
