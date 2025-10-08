@@ -64,8 +64,23 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
     setTotaledSkills([...totaledSkills]);
   };
 
-  const handleDeleteJob = (job: Job) => {
-    console.log('deleting the Job with id' + job.id);
+  const handleDeleteJob = async (job: Job) => {
+    // console.log('deleting the Job with id' + job.id);
+    try {
+      const res = await axios.delete(`${backendUrl}/job/${job.id}`);
+      if ((res.status = 200)) {
+        const _jobs = jobs.filter((j) => j.id !== job.id);
+        setJobs([..._jobs]);
+      } else {
+        console.log(res);
+      }
+    } catch (error: any) {
+      console.error(`ERROR: ${error.message}`);
+      const message = error.response.data.message;
+      if (message) {
+        console.error(`ERROR:${message}`);
+      }
+    }
   };
 
   return (
