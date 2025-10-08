@@ -59,7 +59,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
     (async () => {
       // setJobs((await axios.get(`${backendUrl}/jobs`)).data);
 
-      loadJobs();
+      await loadJobs();
     })();
   }, []);
 
@@ -70,7 +70,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
       // _todos.sort((a: Todo, b: Todo) => a.todo > b.todo);
       // setTodos(_todos);
 
-      loadTodos();
+      await loadTodos();
     })();
   }, []);
 
@@ -92,7 +92,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
       // });
       // setTotaledSkills(_totaledSkills);
 
-      loadTotaledSkills();
+      await loadTotaledSkills();
     })();
   }, []);
 
