@@ -8,6 +8,7 @@ interface IAppContext {
   todos: Todo[];
   totaledSkills: TotaledSkill[];
   handleToggleTotaledSkill: (totaledSkill: TotaledSkill) => void;
+  handleDeleteJob: (job: Job) => void;
 }
 
 interface IAppProvider {
@@ -63,6 +64,10 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
     setTotaledSkills([...totaledSkills]);
   };
 
+  const handleDeleteJob = (job: Job) => {
+    console.log('deleting the Job with id' + job.id);
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -70,6 +75,7 @@ export const AppProvider: React.FC<IAppProvider> = ({ children }) => {
         todos,
         totaledSkills,
         handleToggleTotaledSkill,
+        handleDeleteJob,
       }}
     >
       {children}

@@ -25,7 +25,7 @@
 // // const url = 'http://localhost:8000/jobs';
 // const url = 'http://localhost:8000';
 
-import { useContext } from 'react';
+import React, { useContext } from 'react';
 import { AppContext } from '../appContext';
 import { Job, Skill } from '../interfaces';
 
@@ -65,7 +65,7 @@ export const PageJobs = () => {
               <div className="skills">
                 {job.skills.map((skill: Skill) => {
                   return (
-                    <>
+                    <React.Fragment key={skill.idCode}>
                       {skill.name ? (
                         <div className="skill found">
                           <div className="name">
@@ -88,12 +88,12 @@ export const PageJobs = () => {
                           </div>
                         </div>
                       )}
-                    </>
+                    </React.Fragment>
                   );
                 })}
               </div>
               <div className="managePanel">
-                <button onClick={() => handleDeleteJob(job)}></button>
+                <button onClick={() => handleDeleteJob(job)}>Delete</button>
               </div>
             </div>
           );
