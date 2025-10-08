@@ -45,7 +45,7 @@ export const PageJobs = () => {
 
   // NOTE: ALL ABOVE COMMENTED STATEMENTS ARE REPLACED WITH BELOW useContext(AppContext) AS FOLLOWING:
 
-  const { jobs } = useContext(AppContext);
+  const { jobs, handleDeleteJob } = useContext(AppContext);
 
   return (
     <div className="page pageJobs">
@@ -91,6 +91,9 @@ export const PageJobs = () => {
                     </>
                   );
                 })}
+              </div>
+              <div className="managePanel">
+                <button onClick={() => handleDeleteJob(job)}></button>
               </div>
             </div>
           );
